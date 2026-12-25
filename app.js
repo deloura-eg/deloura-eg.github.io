@@ -1207,4 +1207,110 @@ const WORKS = [
     })();
 
 
+    
+    // --- V7 PRO: 5-MOOD ENGINE WITH LIQUID IRIS RIPPLE + LOCALSTORAGE PERSISTENCE ---
+    (function initMoodPro() {
+      const ripple = $('moodRipple'), lbl = $('moodLbl');
+      function applyMood(m, label, cx, cy) {
+        if (ripple) {
+          ripple.style.setProperty('--rx', (cx || 20) + '%');
+          ripple.style.setProperty('--ry', (cy || 16) + '%');
+          ripple.classList.add('flash');
+          setTimeout(() => ripple.classList.remove('flash'), 420);
+        }
+        if (m === 'emerald') document.documentElement.removeAttribute('data-mood');
+        else document.documentElement.setAttribute('data-mood', m);
+        if (lbl && label) lbl.textContent = label;
+        document.querySelectorAll('#themePaletteBar .mood-dot').forEach(b => b.classList.toggle('active', b.dataset.mood === m));
+        try { localStorage.setItem('deloura_mood', m); } catch(_) {}
+      }
+      document.querySelectorAll('#themePaletteBar .mood-dot').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const cx = Math.round((e.clientX / window.innerWidth) * 100);
+          const cy = Math.round((e.clientY / window.innerHeight) * 100);
+          applyMood(btn.dataset.mood, btn.dataset.label, cx, cy);
+        });
+      });
+      try {
+        const saved = localStorage.getItem('deloura_mood');
+        if (saved) {
+          const btn = document.querySelector(`#themePaletteBar .mood-dot[data-mood="${saved}"]`);
+          if (btn) applyMood(saved, btn.dataset.label, 20, 15);
+        }
+      } catch(_) {}
+    })();
+
+    // --- V7 PRO: MUSEUM INSPECTOR SUITE (PAN/ZOOM, SPOTLIGHT, FRAMES, PREV/NEXT) ---
+    (function initMuseumPro() {
+      const wrap = $('mImgWrap'), img = $('mModalImg'), zoomBtn = $('mZoomBtn'), spotBtn = $('mSpotBtn');
+      if (!wrap || !img) return;
+      let zoomed = false, curIdx = 0;
+
+      function loadWorkByIdx(idx) {
+        curIdx = (idx + WORKS.length) % WORKS.length;
+        const w = WORKS[curIdx];
+        img.src = w.img;
+        $('mModalBadge').textContent = `${w.badge} · (${curIdx + 1}/${WORKS.length})`;
+        $('mModalTitle').textContent = w.title;
+        $('mModalSize').textContent = w.size + ' · نحت يدوي بالطلب';
+        $('mModalDesc').textContent = w.desc;
+        $('mModalPrice').textContent = fmt(w.price);
+        zoomed = false; wrap.classList.remove('zoomed'); img.style.transform = 'scale(1)';
+        if (zoomBtn) { zoomBtn.classList.remove('active'); zoomBtn.textContent = '🔍 تكبير ×2.4'; }
+      }
+
+      document.addEventListener('click', e => {
+        const imgBox = e.target.closest('.mat-img');
+        if (!imgBox) return;
+        const card = imgBox.closest('.mat-card');
+        const addBtn = card && card.querySelector('[data-add]');
+        const idx = addBtn ? WORKS.findIndex(x => x.id === addBtn.dataset.add) : 0;
+        loadWorkByIdx(idx >= 0 ? idx : 0);
+      });
+
+      if ($('mPrevBtn')) $('mPrevBtn').addEventListener('click', e => { e.stopPropagation(); loadWorkByIdx(curIdx - 1); });
+      if ($('mNextBtn')) $('mNextBtn').addEventListener('click', e => { e.stopPropagation(); loadWorkByIdx(curIdx + 1); });
+
+      function toggleZoom() {
+        zoomed = !zoomed;
+        wrap.classList.toggle('zoomed', zoomed);
+        img.style.transform = zoomed ? 'scale(2.35)' : 'scale(1)';
+        if (zoomBtn) { zoomBtn.classList.toggle('active', zoomed); zoomBtn.textContent = zoomed ? '🔍 إرجاع ×1' : '🔍 تكبير ×2.4'; }
+      }
+      if (zoomBtn) zoomBtn.addEventListener('click', e => { e.stopPropagation(); toggleZoom(); });
+      img.addEventListener('click', e => { e.stopPropagation(); toggleZoom(); });
+      wrap.addEventListener('mousemove', e => {
+        if (!zoomed) return;
+        const r = wrap.getBoundingClientRect();
+        const px = ((e.clientX - r.left) / r.width) * 100;
+        const py = ((e.clientY - r.top) / r.height) * 100;
+        img.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+      });
+
+      if (spotBtn) spotBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const on = wrap.classList.toggle('spot-on');
+        spotBtn.classList.toggle('active', on);
+      });
+
+      document.querySelectorAll('[data-mfr]').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        document.querySelectorAll('[data-mfr]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        img.className = b.dataset.mfr;
+      }));
+
+      if ($('mModalBagBtn')) $('mModalBagBtn').addEventListener('click', () => {
+        const w = WORKS[curIdx];
+        if (w) addBag({ title: w.title, meta: w.size, price: w.price });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!$('museumModal').classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') loadWorkByIdx(curIdx + 1);
+        if (e.key === 'ArrowRight') loadWorkByIdx(curIdx - 1);
+      });
+    })();
+
+
     renderGallery(); renderBag(); updateAtelier(); updateDm(); setScan(50);
