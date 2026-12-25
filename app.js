@@ -1,13 +1,9 @@
-const IMGS = {
-  IMG_HERO: "assets/hero.jpg",
-  IMG_MACRO: "assets/macro.jpg",
-  IMG_QUARTZ: "assets/quartz.jpg"
-};
+const IMGS = { IMG_HERO: "hero.jpg", IMG_MACRO: "macro.jpg", IMG_QUARTZ: "quartz.jpg" };
 const WORKS = [
-      { id:'d1', cat:'calligraphy', badge:'خط عربي زمردي', title:'فرحين بما آتاهم الله من فضله', size:'150 × 85 سم', price:4600, s:'s7', img:'assets/hero.jpg', desc:'حروف بارزة بطلاء جليز زمردي لامع فوق طبقة جبس أبيض محفور يدوياً مع برواز أخضر داكن.' },
-      { id:'d2', cat:'mineral', badge:'رمل وكوارتز', title:'موجة الرمل والكوارتز الطبيعي', size:'110 × 90 سم', price:3750, s:'s5', img:'assets/quartz.jpg', desc:'تشكيل عضوي بأحجار الكوارتز البيضاء والرمل الطبيعي ودرجات التوب الدافية.' },
-      { id:'d3', cat:'calligraphy', badge:'تفصيل ماكرو', title:'نحت الحمد لله — طبقة جليز', size:'120 × 70 سم', price:3400, s:'s6', img:'assets/macro.jpg', desc:'ملمس بارز بعمق نحتي ولمعان زمردي يعكس إضاءة الغرفة بلمسة راقية.' },
-      { id:'d4', cat:'oneline', badge:'خط واحد / جاليري', title:'طقم خط واحد وتشكيل ناعم', size:'160 × 90 سم (طقم)', price:3950, s:'s6', img:'assets/quartz.jpg', desc:'تكوينات هادئة بألوان الباستيل والكتان مناسبة لغرف المعيشة وغرف النوم العصرية.' }
+      { id:'d1', cat:'calligraphy', badge:'خط عربي زمردي', title:'فرحين بما آتاهم الله من فضله', size:'150 × 85 سم', price:4600, s:'s7', img:'hero.jpg', desc:'حروف بارزة بطلاء جليز زمردي لامع فوق طبقة جبس أبيض محفور يدوياً مع برواز أخضر داكن.' },
+      { id:'d2', cat:'mineral', badge:'رمل وكوارتز', title:'موجة الرمل والكوارتز الطبيعي', size:'110 × 90 سم', price:3750, s:'s5', img:'quartz.jpg', desc:'تشكيل عضوي بأحجار الكوارتز البيضاء والرمل الطبيعي ودرجات التوب الدافية.' },
+      { id:'d3', cat:'calligraphy', badge:'تفصيل ماكرو', title:'نحت الحمد لله — طبقة جليز', size:'120 × 70 سم', price:3400, s:'s6', img:'macro.jpg', desc:'ملمس بارز بعمق نحتي ولمعان زمردي يعكس إضاءة الغرفة بلمسة راقية.' },
+      { id:'d4', cat:'oneline', badge:'خط واحد / جاليري', title:'طقم خط واحد وتشكيل ناعم', size:'160 × 90 سم (طقم)', price:3950, s:'s6', img:'quartz.jpg', desc:'تكوينات هادئة بألوان الباستيل والكتان مناسبة لغرف المعيشة وغرف النوم العصرية.' }
     ];
 
     const I18N = {
@@ -1160,6 +1156,55 @@ const WORKS = [
         wm.style.transform = `translate3d(0, ${(window.scrollY * 0.14).toFixed(1)}px, 0) scale(${(1 + window.scrollY * 0.00018).toFixed(4)})`;
       }
     }, { passive: true });
+
+
+    
+    // --- V6 LIVE CURATED PALETTE MOOD SWITCHER ---
+    document.querySelectorAll('#themePaletteBar .mood-dot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#themePaletteBar .mood-dot').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = btn.dataset.mood;
+        if (m === 'emerald') document.documentElement.removeAttribute('data-mood');
+        else document.documentElement.setAttribute('data-mood', m);
+        const names = { emerald: 'الباليت الزمردي الملكي', travertine: 'باليت حجر الترافرتين الدافي', ivory: 'باليت الجاليري العاجي' };
+        toast('تم التبديل إلى: ' + (names[m] || m));
+      });
+    });
+
+    // --- V6 MUSEUM FULL-SCREEN ARTWORK LIGHTBOX ---
+    (function initMuseumModal() {
+      const modal = $('museumModal');
+      if (!modal) return;
+      let currentWork = null;
+      document.addEventListener('click', e => {
+        const imgBox = e.target.closest('.mat-img');
+        if (!imgBox) return;
+        const card = imgBox.closest('.mat-card');
+        const addBtn = card && card.querySelector('[data-add]');
+        const w = addBtn ? WORKS.find(x => x.id === addBtn.dataset.add) : null;
+        if (!w) return;
+        currentWork = w;
+        $('mModalImg').src = w.img;
+        $('mModalBadge').textContent = w.badge;
+        $('mModalTitle').textContent = w.title;
+        $('mModalSize').textContent = w.size + ' · نحت يدوي بالطلب';
+        $('mModalDesc').textContent = w.desc;
+        $('mModalPrice').textContent = fmt(w.price);
+        modal.classList.add('open');
+      });
+      const closeM = () => modal.classList.remove('open');
+      $('closeMuseumBtn').addEventListener('click', closeM);
+      modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+      $('mModalWaBtn').addEventListener('click', () => {
+        if (!currentWork) return;
+        const msg = `أهلاً Deloura Arts، حابب أطلب قطعة مشابهة لـ (${currentWork.title}) بمقاس ${currentWork.size} (${fmt(currentWork.price)}).`;
+        copyTextSafe(msg);
+        window.open('https://wa.me/201066167380?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        toast('تم فتح واتساب Deloura Arts بتفاصيل القطعة.');
+      });
+    })();
 
 
     renderGallery(); renderBag(); updateAtelier(); updateDm(); setScan(50);

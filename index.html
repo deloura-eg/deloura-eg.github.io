@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -62,7 +62,11 @@
       <div class="container">
         <div class="hero-top">
           <div class="status-chip"><span class="live-dot"></span> <span data-i18n="hStat">متاح لطلبات التنفيذ المخصص · Where Art Speaks!</span></div>
-          <button type="button" class="sound-chip" id="soundBtn"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundLbl">صوت الأتيليه الهادي</span></button><button type="button" class="sound-chip" id="gyroBtn" style="margin-inline-start:8px;">✦ لمعة الجيروسكوب</button>
+          <button type="button" class="sound-chip" id="soundBtn"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundLbl">صوت الأتيليه الهادي</span></button><button type="button" class="sound-chip" id="gyroBtn" style="margin-inline-start:8px;">✦ لمعة الجيروسكوب</button><div class="mood-bar" id="themePaletteBar" title="تبديل باليت ألوان الموقع">
+            <button type="button" class="mood-dot active" data-mood="emerald" style="background:linear-gradient(135deg,#071714 50%,#D4B483 50%);" aria-label="باليت زمردي ملكي"></button>
+            <button type="button" class="mood-dot" data-mood="travertine" style="background:linear-gradient(135deg,#332E28 50%,#8C847A 50%);" aria-label="باليت حجر ترافرتين"></button>
+            <button type="button" class="mood-dot" data-mood="ivory" style="background:linear-gradient(135deg,#FCFBF8 50%,#0B5548 50%);" aria-label="باليت عاجي جاليري"></button>
+          </div>
         </div>
 
         <div class="hero-giant">DELOURA <span>Arts</span></div>
@@ -72,7 +76,7 @@
             <h1 class="poetic" style="font-size:clamp(30px,3.2vw,42px); margin-bottom:14px;" data-i18n="hTitle">حيث يتكلم الفن بملمس بارز وخط عربي زمردي.</h1>
             <p data-i18n="hSub">في <strong>Deloura Arts</strong>، ننفّذ قطع حائط يدوية بالطلب — من الخط العربي البارز المطلي بالزمردي اللامع، إلى لوحات الرمل والكوارتز الطبيعي، ورسومات الخط الواحد الهادئة.</p>
             <div class="proof-mini">
-              <img src="assets/macro.jpg" alt="تفصيل خط زمردي بارز" />
+              <img src="macro.jpg" alt="تفصيل خط زمردي بارز" />
               <div style="font-size:12.5px;">
                 <strong style="display:block; color:var(--champagne);" data-i18n="mCaseT">القطعة الأيقونية · خط زمردي بارز</strong>
                 <span style="color:var(--ink-light-m);" data-i18n="mCaseS">«فرحين بما آتاهم الله من فضله» · ملمس جبس وجليز</span>
@@ -82,7 +86,7 @@
 
           <div class="hero-plate" id="heroPlate">
             <div class="hero-sheen" id="heroSheen"></div>
-            <img src="assets/hero.jpg" alt="لوحة خط عربي بارز باللون الزمردي من Deloura Arts" />
+            <img src="hero.jpg" alt="لوحة خط عربي بارز باللون الزمردي من Deloura Arts" />
             <div class="hero-plate-bar">
               <span id="heroLightTxt" data-i18n="hDay">ضوء النهار الطبيعي على الملمس الأبيض</span>
               <button type="button" class="spot-toggle" id="heroSpotBtn" data-i18n="hSpot">إضاءة جاليري مسائية</button>
@@ -154,9 +158,9 @@
         </div>
 
         <div class="scan-stage">
-          <img class="scan-img" src="assets/hero.jpg" alt="اللوحة معلقة ومؤطرة فوق الأريكة" />
+          <img class="scan-img" src="hero.jpg" alt="اللوحة معلقة ومؤطرة فوق الأريكة" />
           <div class="scan-top" id="scanTop">
-            <img class="scan-img" src="assets/macro.jpg" alt="تفصيل ماكرو لجليز الخط الزمردي البارز" />
+            <img class="scan-img" src="macro.jpg" alt="تفصيل ماكرو لجليز الخط الزمردي البارز" />
           </div>
           <div class="scan-beam" id="scanBeam"></div>
           <div class="scan-knob" id="scanKnob">⇄</div>
@@ -302,7 +306,7 @@
         </div>
         <div>
           <div class="unveil-stage">
-            <img class="unveil-art" src="assets/hero.jpg" alt="لحظة كشف لوحة ديلورا بالساتان الزيتوني" />
+            <img class="unveil-art" src="hero.jpg" alt="لحظة كشف لوحة ديلورا بالساتان الزيتوني" />
             <canvas id="clothCanvas" aria-label="قماش ساتان تفاعلي بفيزياء حقيقية — اسحبه بيدك"></canvas>
             <div class="satin-curtain" id="satinCurtain" style="display:none;">
               <div class="satin-seal"><span>DE·LO</span><span>URA</span></div>
@@ -417,7 +421,7 @@
             <div class="sun-clock tabular" id="sunClock">13:00</div>
             <div class="sun-beam" id="sunBeam"></div>
             <div class="sun-frame" id="sunFrame">
-              <img src="assets/hero.jpg" alt="لوحة ديلورا تحت مسار الشمس" />
+              <img src="hero.jpg" alt="لوحة ديلورا تحت مسار الشمس" />
             </div>
           </div>
         </div>
@@ -664,7 +668,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/app.js"></script>
+  <script src="app.js"></script>
   <nav class="chapter-compass" id="chapterCompass" aria-label="تنقل سريع بين الفصول">
     <a href="#top" class="cc-link active">البداية</a>
     <a href="#gallery" class="cc-link">المجموعات</a>
@@ -677,5 +681,28 @@
     <a href="#wallComposer" class="cc-link">جدارية متعددة</a>
     <a href="#dm" class="cc-link">واتساب</a>
   </nav>
+  <div class="museum-modal" id="museumModal" aria-hidden="true">
+    <div class="museum-box">
+      <div class="museum-img-wrap"><img id="mModalImg" src="" alt="معاينة مكبرة للوحة ديلورا" /></div>
+      <div class="museum-info">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:12px; color:var(--champagne); font-weight:700;" id="mModalBadge">Deloura Original</span>
+            <button type="button" class="btn-emerald-ghost" id="closeMuseumBtn" style="padding:4px 11px;">✕</button>
+          </div>
+          <h3 class="poetic" id="mModalTitle" style="font-size:28px; margin:0 0 8px;"></h3>
+          <div id="mModalSize" class="tabular" style="font-size:13px; color:var(--champagne); margin-bottom:10px;"></div>
+          <p id="mModalDesc" style="font-size:14px; color:var(--ink-light-m); margin:0;"></p>
+        </div>
+        <div style="display:grid; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid rgba(212,180,131,0.22); padding-top:12px;">
+            <span style="font-size:13px;">السعر التقديري</span>
+            <strong id="mModalPrice" class="poetic tabular" style="font-size:26px; color:var(--champagne);"></strong>
+          </div>
+          <button type="button" class="btn-wa" id="mModalWaBtn" style="width:100%;">اطلب نفس القطعة على واتساب 01066167380</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
